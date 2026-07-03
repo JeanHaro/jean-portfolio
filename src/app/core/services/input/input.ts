@@ -72,7 +72,9 @@ export class InputService implements OnDestroy {
     if (Math.abs(deltaX) < this.SWIPE_THRESHOLD) return;
 
     const dir = deltaX < 0 ? 'right' : 'left';
-    this.characterMovement.step(dir); // 👈 reusa la misma lógica que el teclado
+    const swipeDistance = Math.min(Math.abs(deltaX) / 15, 10);
+
+    this.characterMovement.step(dir, swipeDistance); // 👈 reusa la misma lógica que el teclado
   }
 
   ngOnDestroy(): void {

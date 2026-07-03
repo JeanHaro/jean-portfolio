@@ -169,10 +169,12 @@ export class ThreeEngineService {
 
       this.carRenderer.setSize(width, height, false);
       this.carRenderer.setPixelRatio(pixelRatio);
+
+      this.character.setScale(isMobile);
     };
 
     this.resizeObserver = new ResizeObserver(applyResize);
-    this.resizeObserver.observe(canvas); // 👈 CAMBIO — el canvas mismo, no canvas.parentElement
+    this.resizeObserver.observe(canvas);
 
     applyResize();
   }

@@ -32,11 +32,13 @@ constructor() {
     const gltf: GLTF = await this.loader.loadAsync('/assets/models/vehicle.glb');
 
     this.model = gltf.scene;
-    this.model.scale.setScalar(0.55);
+
+    const isMobile = window.innerWidth < 768;
+    this.model.scale.setScalar(isMobile ? 0.4 : 0.55);
+
     const currentX = SECTION_POSITIONS[this.gameState.currentSectionIndex()];
     this.model.position.set(currentX, 0, 0);
-    
-    this.model.rotation.y = Math.PI / 2; // orienta el frente del jeep hacia +X (derecha)
+    this.model.rotation.y = Math.PI / 2;
 
     this.model.traverse((child) => {
       if (child instanceof THREE.Mesh) child.castShadow = true;
@@ -48,19 +50,22 @@ constructor() {
       if (child instanceof THREE.Mesh) {
         child.castShadow = true;
         if (child.name.includes('wheel')) this.wheels.push(child);
-
-        // 👈 NUEVO — recolorea el material "Body" a un tono neutro cálido
-        const mat = child.material as THREE.MeshStandardMaterial;
-        if (mat?.name === 'Body') {
-          mat.color.set(''); // para cambiar el color
-          mat.roughness = 0.8;
-          mat.metalness = 0.8;
-        }
       }
     });
 
     scene.add(this.model);
     // NO reproducimos la animación embebida — rotamos las ruedas nosotros según velocidad
+  }
+
+  // Agrega este método nuevo, junto a moveTo/driveToSection:
+  setScale(isMobile: boolean): void {
+    if (!this.model) return;
+    const targetScale = isMobile ? 0.4 : 0.55;
+    gsap.to(this.model.scale, {
+      x: targetScale, y: targetScale, z: targetScale,
+      duration: 0.4,
+      ease: 'power2.out',
+    });
   }
 
   getWorldPosition(): { x: number; z: number } {

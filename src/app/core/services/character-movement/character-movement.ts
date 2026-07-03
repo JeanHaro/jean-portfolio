@@ -12,7 +12,10 @@ export class CharacterMovementService {
 
   private readonly STEP = 1.2;
 
-  step(direction: MoveDir): void {
+  step (
+    direction: MoveDir,
+    distance: number = this.STEP
+  ): void {
     if (this.gameState.isMoving()) return;
 
     const currentIndex = this.gameState.currentSectionIndex();
@@ -23,14 +26,14 @@ export class CharacterMovementService {
 
     // ─── Arriba/abajo — SOLO movimiento libre, nunca cambia de sección ─
     if (direction === 'up' || direction === 'down') {
-      const dz = direction === 'up' ? -this.STEP : this.STEP;
+      const dz = direction === 'up' ? -distance : distance; // 👈 CAMBIO — antes this.STEP
       const newZ = THREE.MathUtils.clamp(localZ + dz, -this.character.BOUNDS_Z, this.character.BOUNDS_Z);
       this.character.moveTo(sectionX + localX, newZ);
       return;
     }
 
     // ─── Izquierda/derecha — libre hasta el borde, luego cruza sección ─
-    const dx = direction === 'right' ? this.STEP : -this.STEP;
+    const dx = direction === 'right' ? distance : -distance;
     const newLocalX = localX + dx;
 
     if (newLocalX > this.character.BOUNDS_X) {
