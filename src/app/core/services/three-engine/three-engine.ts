@@ -37,22 +37,22 @@ export class ThreeEngineService {
     this.initWorldLights();
     this.initCarLights();
 
-    try {
-      await this.world.build(this.worldScene); // 👈 envuelto en try/catch
-    } catch (err) {
-      console.error('Error cargando assets del mundo 3D:', err); // 👈 verás el error EXACTO en consola
-    }
+    const results = await Promise.allSettled([
+    this.world.build(this.worldScene),
+    this.character.load(this.carScene, this.camera),
+  ]);
 
-    try {
-      await this.character.load(this.carScene, this.camera);
-    } catch (err) {
-      console.error('Error cargando el vehículo:', err);
-    }
+    results.forEach((result, i) => {
+      if (result.status === 'rejected') {
+        const label = i === 0 ? 'mundo 3D' : 'vehículo';
+        console.error(`Error cargando el ${label}:`, result.reason);
+      }
+    });
 
     this.camera.position.x = SECTION_POSITIONS[this.gameState.currentSectionIndex()];
-
     this.setupResizeObserver(worldCanvas);
-    this.animate(); // 👈 SIEMPRE arranca, pase lo que pase con los assets
+    this.initDevTools();
+    this.animate();
     this.initialized = true;
   }
 
