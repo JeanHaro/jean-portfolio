@@ -3,12 +3,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { SECTION_POSITIONS } from '@core/services/game-state/game-state';
-import { LoadingService } from '@core/services/loading/loading';
 
 @Service()
 export class WorldService {
-  private readonly loadingService = inject(LoadingService);
-  private readonly loader = new GLTFLoader(this.loadingService.manager);
+  private readonly loader = new GLTFLoader();
 
 
   constructor() {

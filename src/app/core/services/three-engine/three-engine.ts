@@ -37,16 +37,16 @@ export class ThreeEngineService {
     this.initWorldLights();
     this.initCarLights();
 
-    const results = await Promise.allSettled([
-    this.world.build(this.worldScene),
-    this.character.load(this.carScene, this.camera),
-  ]);
+    try {
+      await this.character.load(this.carScene, this.camera);
+    } catch (err) {
+      console.error('Error cargando el vehículo:', err);
+    }
 
-    results.forEach((result, i) => {
-      if (result.status === 'rejected') {
-        const label = i === 0 ? 'mundo 3D' : 'vehículo';
-        console.error(`Error cargando el ${label}:`, result.reason);
-      }
+    // Todos los props (planta, café, libros, clip, máquina de escribir)
+    // van apareciendo progresivamente mientras el usuario YA está jugando
+    this.world.build(this.worldScene).catch(err => {
+      console.error('Error cargando el mundo 3D:', err);
     });
 
     this.camera.position.x = SECTION_POSITIONS[this.gameState.currentSectionIndex()];
