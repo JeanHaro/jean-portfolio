@@ -59,7 +59,7 @@ export class ExperienceComponent implements OnInit, OnDestroy {
       role: 'Frontend Developer',
       period: 'Jul 2025 — Abr 2026',
       current: true,
-      note: 'Rol enfocado en mailings y landing pages — no es mi rol principal como Angular Developer',
+      note: 'Rol enfocado en mailings y landing pages',
       bullets: [
         'Mailings HTML/CSS cross-client para Audi, Claro, Mapfre y Prudential',
         'Herramienta interna propia para optimizar producción de mailings',
