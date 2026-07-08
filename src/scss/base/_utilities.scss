@@ -37,6 +37,11 @@ img { max-width: 100%; }
   pointer-events: none;  // Deja pasar clicks al canvas por defecto
   z-index: var(--ui-z);
 
+  // en modo simple no hay cámara 3D moviéndose, así que damos un fade sutil
+  &--simple > * {
+    animation: section-fade-in 0.35s ease;
+  }
+
   // Los hijos que sí reciben clicks activan esto:
   & > * { pointer-events: auto; }
 }

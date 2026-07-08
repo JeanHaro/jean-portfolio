@@ -1,0 +1,22 @@
+<button
+  class="mode-toggle outline-none"
+  [class.mode-toggle--simple]="!gameState.is3DEnabled()"
+  (click)="toggle()"
+  [attr.aria-label]="gameState.is3DEnabled() ? 'Desactivar modo 3D' : 'Activar modo 3D'"
+  [attr.title]="gameState.is3DEnabled() ? 'Modo 3D activado — click para modo simple' : 'Modo simple activado — click para modo 3D'"
+>
+  @if (gameState.is3DEnabled()) {
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 2 L21 7 L21 17 L12 22 L3 17 L3 7 Z"/>
+      <path d="M12 22 L12 12 M21 7 L12 12 M3 7 L12 12"/>
+    </svg>
+    <span>3D</span>
+  } @else {
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    <span>Simple</span>
+  }
+</button>

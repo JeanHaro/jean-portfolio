@@ -41,15 +41,25 @@ export class InputService implements OnDestroy {
     if (!this.gameState.isGameRoute()) return;
     if (this.isTypingInFormField(e.target)) return;
 
+    const is3D = this.gameState.is3DEnabled();
+
     switch (e.key) {
       case 'ArrowRight': case 'd': case 'D':
-        e.preventDefault(); this.characterMovement.step('right'); break;
+        e.preventDefault();
+        if (is3D) this.characterMovement.step('right');
+        else this.simpleNext();
+        break;
       case 'ArrowLeft': case 'a': case 'A':
-        e.preventDefault(); this.characterMovement.step('left'); break;
+        e.preventDefault();
+        if (is3D) this.characterMovement.step('left');
+        else this.simplePrev();
+        break;
       case 'ArrowUp': case 'w': case 'W':
-        e.preventDefault(); this.characterMovement.step('up'); break;
+        if (is3D) { e.preventDefault(); this.characterMovement.step('up'); }
+        break;
       case 'ArrowDown': case 's': case 'S':
-        e.preventDefault(); this.characterMovement.step('down'); break;
+        if (is3D) { e.preventDefault(); this.characterMovement.step('down'); }
+        break;
     }
   }
 
@@ -72,9 +82,31 @@ export class InputService implements OnDestroy {
     if (Math.abs(deltaX) < this.SWIPE_THRESHOLD) return;
 
     const dir = deltaX < 0 ? 'right' : 'left';
-    const swipeDistance = Math.min(Math.abs(deltaX) / 15, 10);
 
-    this.characterMovement.step(dir, swipeDistance); // 👈 reusa la misma lógica que el teclado
+    if (!this.gameState.is3DEnabled()) {
+      // modo simple: swipe cambia de sección directo, sin carro
+      if (dir === 'right') this.simpleNext();
+      else this.simplePrev();
+      return;
+    }
+
+    const swipeDistance = Math.min(Math.abs(deltaX) / 15, 10);
+    this.characterMovement.step(dir, swipeDistance);
+  }
+
+  // navegación directa con un pequeño "cooldown" para que no se disparen varias secciones de golpe
+  private simpleNext(): void {
+    if (this.gameState.isMoving()) return;
+    this.gameState.nextSection();
+    this.gameState.isMoving.set(true);
+    setTimeout(() => this.gameState.isMoving.set(false), 350);
+  }
+
+  private simplePrev(): void {
+    if (this.gameState.isMoving()) return;
+    this.gameState.prevSection();
+    this.gameState.isMoving.set(true); 
+    setTimeout(() => this.gameState.isMoving.set(false), 350);
   }
 
   ngOnDestroy(): void {

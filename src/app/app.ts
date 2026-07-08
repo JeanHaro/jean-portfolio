@@ -1,35 +1,23 @@
-import { Component, inject, ChangeDetectionStrategy, computed } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
-// Componentes
-import { CanvasComponent } from './canvas/canvas';
-import { LoaderComponent } from '@core/loader/loader';
-import { HeroComponent }  from './features/hero/hero';
-import { AboutComponent } from './features/about/about';
-import { SkillsComponent } from './features/skills/skills';
-import { ExperienceComponent } from './features/experience/experience';
-import { ProjectsComponent } from './features/projects/projects';
+import { CanvasComponent }      from './canvas/canvas';
+import { LoaderComponent }      from './core/loader/loader';
+import { ModeToggleComponent }  from './shared/mode-toggle/mode-toggle'; // 👈 NUEVO
+import { HeroComponent }        from './features/hero/hero';
+import { AboutComponent }       from './features/about/about';
+import { SkillsComponent }      from './features/skills/skills';
+import { ExperienceComponent }  from './features/experience/experience';
+import { ProjectsComponent }    from './features/projects/projects';
 import { AchievementsComponent } from './features/achievements/achievements';
-import { ContactComponent } from './features/contact/contact';
-
-// Servicios
+import { ContactComponent }     from './features/contact/contact';
 import { GameStateService } from '@core/services/game-state/game-state';
 
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
-
-    // Componentes
-    CanvasComponent,
-    LoaderComponent,
-    HeroComponent,
-    AboutComponent,
-    SkillsComponent,
-    ExperienceComponent,
-    ProjectsComponent,
-    AchievementsComponent,
-    ContactComponent
+    RouterOutlet, CanvasComponent, LoaderComponent, ModeToggleComponent,
+    HeroComponent, AboutComponent, SkillsComponent,
+    ExperienceComponent, ProjectsComponent, AchievementsComponent, ContactComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',

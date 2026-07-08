@@ -47,7 +47,7 @@ export class AchievementsComponent implements OnInit, OnDestroy {
       title: 'IEEE UTP Perú',
       org: 'Universidad Tecnológica del Perú',
       period: 'Mar 2019 — Dic 2020',
-      description: 'Miembro del grupo de investigación en TI de la universidad, explorando tendencias y proyectos tecnológicos junto a otros estudiantes.',
+      description: 'Miembro del grupo de TI de la universidad, explorando tendencias y proyectos tecnológicos junto a otros estudiantes.',
       badge: 'Miembro',
     },
   ];
@@ -63,7 +63,7 @@ export class AchievementsComponent implements OnInit, OnDestroy {
       name: 'Scrum Fundamentals Certified',
       org: 'VMEDU INC',
       year: '2022',
-      verifyUrl: '#',
+      verifyUrl: 'https://c46e136a583f7e334124-ac22991740ab4ff17e21daf2ed577041.ssl.cf1.rackcdn.com/Certificate/ScrumFundamentalsCertified-JEANCARLOSHAROLUYO-928329.pdf',
     },
     {
       name: 'Advanced CSS and Sass — Flexbox, Grid, Animations and More!',

@@ -1,9 +1,13 @@
 <app-loader />
 
 @if (gameState.isGameRoute()) {
-  <app-canvas />
+  <app-mode-toggle />   
 
-  <main class="canvas-overlay">
+  @if (gameState.is3DEnabled()) {
+    <app-canvas />
+  }
+
+  <main class="canvas-overlay" [class.canvas-overlay--simple]="!gameState.is3DEnabled()">
     @switch (gameState.currentSection()) {
       @case ('hero')         { <app-hero /> }
       @case ('about')        { <app-about /> }

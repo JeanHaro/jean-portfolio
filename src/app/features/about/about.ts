@@ -41,7 +41,7 @@ export class AboutComponent implements OnInit, OnDestroy {
   readonly highlights: Highlight[] = [
     { value: '~3',  label: 'años de experiencia' },
     { value: '4',   label: 'paquetes en npm'      },
-    { value: '15+', label: 'proyectos en GitHub'  },
+    { value: '60+', label: 'proyectos en GitHub'  },
     { value: 'v8 → 22', label: 'versiones Angular'  },
   ];
 

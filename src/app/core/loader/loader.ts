@@ -5,6 +5,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import gsap from 'gsap';
 import { LoadingService } from '@core/services/loading/loading';
+import { GameStateService } from '@core/services/game-state/game-state';
 
 @Component({
   selector: 'app-loader',
@@ -15,6 +16,7 @@ import { LoadingService } from '@core/services/loading/loading';
 export class LoaderComponent implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
   readonly loading = inject(LoadingService);
+  readonly gameState = inject(GameStateService);
 
   private readonly overlayRef = viewChild.required<ElementRef>('overlay');
   private readonly barRef     = viewChild.required<ElementRef>('bar');
@@ -31,6 +33,11 @@ export class LoaderComponent implements OnInit {
     // Cuando termina de cargar, desvanece el overlay completo
     effect(() => {
       if (!this.loading.isLoading()) this.hide();
+    });
+
+    // si el usuario desactiva el 3D MIENTRAS carga, oculta el loader de inmediato
+    effect(() => {
+      if (!this.gameState.is3DEnabled()) this.hide();
     });
   }
 

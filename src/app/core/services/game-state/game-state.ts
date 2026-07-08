@@ -1,6 +1,6 @@
 import { Service, signal, computed, inject } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 
 export const SECTIONS = [
@@ -11,10 +11,11 @@ export type Section = (typeof SECTIONS)[number];
 export type NavDirection = 'left' | 'right';
 
 export const SECTION_SPACING = 20;
-
 export const SECTION_POSITIONS: Record<number, number> = Object.fromEntries(
   SECTIONS.map((_, i) => [i, i * SECTION_SPACING])
 );
+
+const MODE_STORAGE_KEY = 'portfolio-3d-mode';
 
 @Service()
 export class GameStateService {
@@ -24,6 +25,9 @@ export class GameStateService {
   readonly isMoving            = signal<boolean>(false);
   readonly scrollX             = signal<number>(0);
   readonly lastDirection       = signal<NavDirection>('right');
+
+  // 👈 NUEVO — interruptor maestro del modo 3D, con memoria en localStorage
+  readonly is3DEnabled = signal<boolean>(this.readStoredPreference());
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -57,5 +61,25 @@ export class GameStateService {
   prevSection(): void {
     if (this.isFirstSection()) return;
     this.goToSection(this.currentSectionIndex() - 1);
+  }
+
+  // ─── NUEVO — toggle del modo 3D ────────────────────────────────────
+  toggle3D(): void {
+    const next = !this.is3DEnabled();
+    this.is3DEnabled.set(next);
+    try {
+      localStorage.setItem(MODE_STORAGE_KEY, next ? '1' : '0');
+    } catch {
+      // localStorage puede fallar en navegación privada — no es crítico, seguimos igual
+    }
+  }
+
+  private readStoredPreference(): boolean {
+    try {
+      const stored = localStorage.getItem(MODE_STORAGE_KEY);
+      return stored === null ? true : stored === '1'; // por defecto: 3D activado
+    } catch {
+      return true;
+    }
   }
 }
