@@ -10,7 +10,10 @@ import { ExperienceComponent }  from './features/experience/experience';
 import { ProjectsComponent }    from './features/projects/projects';
 import { AchievementsComponent } from './features/achievements/achievements';
 import { ContactComponent }     from './features/contact/contact';
+
+// Servicios
 import { GameStateService } from '@core/services/game-state/game-state';
+import { InputService } from '@core/services/input/input';
 
 @Component({
   selector: 'app-root',
@@ -25,4 +28,5 @@ import { GameStateService } from '@core/services/game-state/game-state';
 })
 export class App {
   readonly gameState = inject(GameStateService);
+  private readonly input = inject(InputService);
 }

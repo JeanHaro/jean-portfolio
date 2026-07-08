@@ -5,7 +5,6 @@ import {
 } from '@angular/core';
 import { ThreeEngineService } from '@core/services/three-engine/three-engine';
 import { GameStateService }   from '@core/services/game-state/game-state';
-import { InputService }       from '@core/services/input/input';
 
 @Component({
   selector: 'app-canvas',
@@ -18,7 +17,6 @@ export class CanvasComponent implements OnDestroy {
   private readonly carCanvas   = viewChild.required<ElementRef<HTMLCanvasElement>>('carCanvas');
   private readonly threeEngine = inject(ThreeEngineService);
   private readonly gameState   = inject(GameStateService);
-  private readonly input       = inject(InputService);
 
   constructor() {
     afterNextRender(async () => {
