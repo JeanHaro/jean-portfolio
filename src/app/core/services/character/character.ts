@@ -19,7 +19,7 @@ export class CharacterService {
 
 constructor() {
   const dracoLoader = new DRACOLoader();
-  dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  dracoLoader.setDecoderPath('/draco/');
   this.loader.setDRACOLoader(dracoLoader);
 }
 

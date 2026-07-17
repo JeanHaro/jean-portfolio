@@ -11,7 +11,7 @@ export class WorldService {
 
   constructor() {
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+    dracoLoader.setDecoderPath('/draco/');
     this.loader.setDRACOLoader(dracoLoader);
   }
 
@@ -61,7 +61,7 @@ export class WorldService {
   private loadBackgroundProps(scene: THREE.Scene): void {
     const bgLoader = new GLTFLoader(); // sin manager — invisible al loader principal
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+    dracoLoader.setDecoderPath('/draco/');
     bgLoader.setDRACOLoader(dracoLoader);
 
     const skillsX = SECTION_POSITIONS[2];
