@@ -52,7 +52,7 @@ export class ProjectsComponent implements OnInit, OnDestroy {
       description: 'Sistema de gestión de inventario con Angular 22 (Signals + Signal Forms) y backend en Express/TypeScript. Drawers controlados por query params para deep-linking y navegación nativa.',
       stack: ['Angular 22', 'Signals', 'Express', 'TypeScript'],
       github: 'https://github.com/JeanHaro/inventario-app',
-      status: 'IA en desarrollo',
+      status: 'IA integrada',
     },
     {
       slug: 'typed-storage',

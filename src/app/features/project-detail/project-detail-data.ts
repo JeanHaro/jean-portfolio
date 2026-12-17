@@ -17,7 +17,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
     name: 'Inventario App',
     tagline: 'Sistema de gestión de inventario con Angular 22',
     accent: '#0d8a7a',
-    status: 'IA en desarrollo',
+    status: 'IA integrada',
     overview:
       'Proyecto de aprendizaje práctico enfocado en dominar Signals, Signal Forms y patrones reales de UI como drawers controlados por query params. Consume una API REST propia (inventario-api) construida en paralelo con Express y TypeScript.',
     stackUsed: [
